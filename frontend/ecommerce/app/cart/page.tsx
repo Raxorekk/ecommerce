@@ -67,7 +67,7 @@ const PageContent = () => {
                 );
               })}
             </div>
-            <div className="card bg-card/40 p-6">
+            <div className="card bg-card/40 p-6 h-fit lg:sticky lg:top-28">
               <h2 className="font-bold text-lg mb-4">Order Summary</h2>
               <div className="flex flex-row justify-between mb-2">
                 <span className="text-sm text-muted-foreground">Subtotal</span>

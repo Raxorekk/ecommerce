@@ -1,4 +1,5 @@
 "use server";
+import { cookies } from "next/headers";
 import { apiFetch } from "@/lib/api";
 import { ApiResponse, Cart, Product } from "@/types/api";
 import { ApiError } from "@/lib/api";
@@ -16,6 +17,12 @@ export async function getCartData(): Promise<ApiResponse<Cart> | undefined> {
       return { success: false, status: error.status };
     }
   }
+}
+
+// The cookie is httpOnly, so only server code can remove it. Used after a paid order.
+export async function clearGuestCartCookie() {
+  const cookieStore = await cookies();
+  cookieStore.delete("GUEST_CART_ID");
 }
 
 export async function addToCart(product_id: Product["id"], quantity: number) {

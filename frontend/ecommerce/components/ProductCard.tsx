@@ -23,7 +23,7 @@ const ProductCard = ({ product }: { product: Product }) => {
   return (
     <Link
       key={product.id}
-      className="group block"
+      className="group block self-start"
       href={`${pathname}/${product.slug}`}
     >
       <div className="relative">

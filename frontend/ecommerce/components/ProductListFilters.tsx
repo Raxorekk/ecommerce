@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useCallback } from "react";
 import { Category } from "@/types/api";
 import Link from "next/link";
 
@@ -28,19 +27,22 @@ const ProductListFilters = ({
             </p>
             {spec.values.map((value) => {
               const params = new URLSearchParams(searchParams.toString());
-              let isActive = false;
-              params.forEach((value, key) => {
-                if (value === value && key === spec.slug) {
-                  params.delete(spec.slug, value);
-                  isActive = true;
-                }
-              });
+              const isActive = params.getAll(spec.slug).includes(value);
 
-              !isActive && params.set(spec.slug, value);
+              // clicking an active value removes only that value, otherwise it is added next to the others
+              if (isActive) {
+                params.delete(spec.slug, value);
+              } else {
+                params.append(spec.slug, value);
+              }
+              // a different set of filters makes the current page number meaningless
+              params.delete("page");
+
+              const query = params.toString();
 
               return (
                 <Link
-                  href={`${pathName}/?${params}`}
+                  href={query ? `${pathName}?${query}` : pathName}
                   key={value}
                   className={`flex flex-row group items-center gap-3 px-3 py-2 rounded-md text-sm  ${isActive ? `bg-light-blue/10 text-light-blue font-medium` : `hover:text-foreground hover:bg-muted-foreground/10 transition-colors`}`}
                 >
