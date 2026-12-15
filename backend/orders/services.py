@@ -31,7 +31,7 @@ def create_checkout_session(order):
         payment_method_types=['card'],
         line_items=line_items,
         mode='payment',
-        success_url=BASE_FRONTEND_URL,
+        success_url=f'{BASE_FRONTEND_URL}/checkout/success',
         cancel_url=BASE_FRONTEND_URL
     )
 
