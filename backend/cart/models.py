@@ -21,6 +21,15 @@ class Cart(models.Model):
 
         return result['total_price'] or 0
     
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=(models.Q(user__isnull=False) & models.Q(session_id__isnull=True) | models.Q(user__isnull=True) & models.Q(session_id__isnull=False)),
+                name='cart_has_exactly_one_owner',
+                violation_error_message='Cart must belong to either a user or a guest session'
+            )
+        ]
+
 
 class CartItem(models.Model):
     cart = models.ForeignKey(Cart, on_delete=models.CASCADE, blank=False, null=False, related_name="items")
